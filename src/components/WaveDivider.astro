@@ -1,0 +1,55 @@
+---
+// Divisor de olas SVG animado. Reutilizable entre secciones.
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+---
+
+<div class:list={['wave', { flip }]} aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" role="presentation">
+    <defs>
+      <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(45,212,191,0.10)" />
+        <stop offset="50%" stop-color="rgba(56,189,248,0.16)" />
+        <stop offset="100%" stop-color="rgba(45,212,191,0.10)" />
+      </linearGradient>
+    </defs>
+    <path class="wave-back" fill="url(#waveGrad)"
+      d="M0,64 C240,120 480,20 720,64 C960,108 1200,24 1440,64 L1440,120 L0,120 Z" />
+    <path class="wave-front" fill="rgba(56,189,248,0.06)"
+      d="M0,80 C240,40 480,120 720,80 C960,40 1200,120 1440,80 L1440,120 L0,120 Z" />
+  </svg>
+</div>
+
+<style>
+  .wave {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    pointer-events: none;
+  }
+  .wave.flip {
+    transform: rotate(180deg);
+  }
+  .wave svg {
+    display: block;
+    width: 100%;
+    height: clamp(60px, 9vw, 110px);
+  }
+  .wave-back {
+    animation: waveShift 14s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .wave-front {
+    animation: waveShift 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes waveShift {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(40px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wave-back,
+    .wave-front { animation: none; }
+  }
+</style>

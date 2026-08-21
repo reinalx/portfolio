@@ -1,0 +1,253 @@
+---
+import { t } from '../i18n';
+
+// ctx = proyecto donde se aplicó (nombre propio, no se traduce).
+const patterns = [
+  { key: 'p1', ctx: 'Sngular' },
+  { key: 'p2', ctx: 'Sngular' },
+  { key: 'p3', ctx: 'Sngular' },
+  { key: 'p4', ctx: 'Sngular' },
+];
+const parts = [
+  { key: 'problem', label: 'eng.label_problem' },
+  { key: 'solution', label: 'eng.label_solution' },
+  { key: 'decision', label: 'eng.label_decision' },
+];
+---
+
+<section id="engineering" class="engineering">
+  <div class="wrap">
+    <div class="eng-head reveal">
+      <p class="eyebrow" data-i18n="eng.eyebrow">{t['eng.eyebrow']}</p>
+      <h2 class="section-title" data-i18n="eng.title">{t['eng.title']}</h2>
+      <p class="section-lead" data-i18n="eng.lead">{t['eng.lead']}</p>
+    </div>
+
+    <div class="eng-accordion reveal">
+      {
+        patterns.map((p, i) => {
+          const num = String(i + 1).padStart(2, '0');
+          return (
+            <article class="eng-card glass" tabindex="0">
+              {/* Capa colapsada: título vertical + número */}
+              <div class="eng-collapsed" aria-hidden="true">
+                <span class="eng-vtitle" data-i18n={`eng.${p.key}.title`}>
+                  {t[`eng.${p.key}.title`]}
+                </span>
+                <span class="eng-vnum">{num}</span>
+              </div>
+
+              {/* Capa expandida: título horizontal + contexto + detalle */}
+              <div class="eng-open">
+                <div class="eng-spine">
+                  <span class="eng-num" aria-hidden="true">{num}</span>
+                  <h3 class="eng-title" data-i18n={`eng.${p.key}.title`}>
+                    {t[`eng.${p.key}.title`]}
+                  </h3>
+                </div>
+                <span class="eng-ctx">
+                  <span class="eng-ctx-label" data-i18n="eng.ctx_label">{t['eng.ctx_label']}</span>
+                  <span class="eng-ctx-name">{p.ctx}</span>
+                </span>
+                <dl class="eng-body">
+                  {parts.map((part) => (
+                    <div class="eng-part">
+                      <dt class="eng-part-label" data-i18n={part.label}>
+                        {t[part.label]}
+                      </dt>
+                      <dd class="eng-part-text" data-i18n={`eng.${p.key}.${part.key}`}>
+                        {t[`eng.${p.key}.${part.key}`]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <p class="eng-hint reveal" data-i18n="eng.hint">{t['eng.hint']}</p>
+  </div>
+</section>
+
+<style>
+  .eng-head { margin-bottom: 2.6rem; }
+
+  /* Base (móvil / táctil): tarjetas apiladas y completas, siempre horizontales */
+  .eng-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .eng-card {
+    padding: 1.6rem 1.6rem;
+    transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .eng-collapsed { display: none; }
+  .eng-open { display: block; }
+
+  .eng-spine {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-bottom: 0.55rem;
+  }
+  .eng-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--teal);
+  }
+  .eng-title {
+    font-size: 1.12rem;
+    color: var(--foam);
+    margin: 0;
+    line-height: 1.2;
+  }
+  .eng-ctx {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+  }
+  .eng-ctx-label {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--granite-dim);
+  }
+  .eng-ctx-name {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    color: var(--teal);
+  }
+  .eng-body {
+    margin: 0;
+    display: grid;
+    gap: 0.95rem;
+  }
+  .eng-part { margin: 0; }
+  .eng-part-label {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+  .eng-part-text {
+    margin: 0;
+    color: var(--granite);
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+  .eng-hint { display: none; }
+
+  /* Desktop: accordion horizontal. Título vertical en reposo → horizontal al expandir (crossfade) */
+  @media (min-width: 900px) {
+    .eng-accordion {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0.9rem;
+      height: clamp(420px, 56vh, 520px);
+    }
+    .eng-card {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 90px;
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+      transition: flex-grow 0.5s var(--ease), border-color 0.4s var(--ease),
+        box-shadow 0.4s var(--ease);
+    }
+    .eng-card:hover,
+    .eng-card:focus-within {
+      flex-grow: 5;
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 60px -30px var(--glow-soft);
+    }
+    .eng-card:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    /* Capa colapsada: título vertical centrado + número */
+    .eng-collapsed {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 1rem;
+      position: absolute;
+      inset: 0;
+      padding: 1.6rem 1.4rem;
+      opacity: 1;
+      transition: opacity 0.35s var(--ease);
+    }
+    .eng-vtitle {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--foam);
+    }
+    .eng-vnum {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--teal);
+      opacity: 0.55;
+    }
+    .eng-card:hover .eng-collapsed,
+    .eng-card:focus-within .eng-collapsed { opacity: 0; }
+
+    /* Capa expandida: título horizontal + contexto + detalle */
+    .eng-open {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.6rem 1.4rem;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease) 0.05s;
+    }
+    .eng-card:hover .eng-open,
+    .eng-card:focus-within .eng-open { opacity: 1; }
+
+    .eng-num { font-size: 1.25rem; opacity: 0.55; }
+    .eng-title {
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+    .eng-body {
+      flex: 1 1 auto;
+      min-width: 300px;
+      min-height: 0;
+      align-content: start;
+      gap: 1rem;
+      overflow-y: auto;
+    }
+    .eng-part-text { font-size: 0.9rem; }
+
+    .eng-hint {
+      display: block;
+      margin-top: 1.4rem;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      color: var(--granite-dim);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eng-card,
+    .eng-collapsed,
+    .eng-open { transition: none; }
+  }
+</style>

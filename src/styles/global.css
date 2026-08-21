@@ -1,0 +1,244 @@
+/* ============================================================
+   ATLÁNTICO PROFUNDO — Design tokens & base
+   Tema: océano / Galicia. Navy abisal + glow bioluminiscente.
+   ============================================================ */
+
+:root {
+  /* --- Profundidades (fondo) --- */
+  --abyss: #050c17;
+  --deep: #0a1628;
+  --deep-2: #0d1d33;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(56, 189, 248, 0.35);
+
+  /* --- Bioluminiscencia (acentos) --- */
+  --teal: #2dd4bf;
+  --cyan: #38bdf8;
+  --aqua: #7dd3fc;
+  --glow: rgba(45, 212, 191, 0.55);
+  --glow-soft: rgba(56, 189, 248, 0.18);
+
+  /* --- Espuma (texto) --- */
+  --foam: #eaf2f8;
+  --granite: #9db2c8;
+  --granite-dim: #6b8199;
+
+  /* --- Gradientes --- */
+  --grad-accent: linear-gradient(120deg, var(--teal), var(--cyan));
+  --grad-text: linear-gradient(120deg, #7dd3fc 0%, #2dd4bf 50%, #a5f3ea 100%);
+
+  /* --- Tipografía --- */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* --- Ritmo --- */
+  --maxw: 1120px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--foam);
+  background: var(--abyss);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Océano de fondo: capas de gradiente que sugieren profundidad + luz que cae */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(1000px 700px at 90% 0%, rgba(45, 212, 191, 0.12), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(13, 29, 51, 0.9), transparent 60%),
+    linear-gradient(180deg, var(--deep) 0%, var(--abyss) 70%);
+}
+
+/* Partículas/plancton flotando muy sutil */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(125, 211, 252, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(45, 212, 191, 0.3), transparent),
+    radial-gradient(1px 1px at 40% 80%, rgba(125, 211, 252, 0.25), transparent),
+    radial-gradient(1px 1px at 85% 25%, rgba(45, 212, 191, 0.28), transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, rgba(125, 211, 252, 0.2), transparent);
+  background-size: 100% 100%;
+  animation: drift 24s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-20px, -14px, 0); }
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+section {
+  position: relative;
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.1rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--grad-accent);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  color: var(--granite);
+  max-width: 52ch;
+  font-size: 1.05rem;
+}
+
+.gradient-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Glass surface ---------- */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.btn-primary {
+  color: #04121a;
+  background: var(--grad-accent);
+  box-shadow: 0 0 0 rgba(45, 212, 191, 0);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px -8px var(--glow);
+}
+.btn-ghost {
+  color: var(--foam);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 40px -14px var(--glow-soft);
+}
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Reveal on scroll ----------
+   El estado oculto SOLO se aplica cuando hay JS (clase .js en <html>).
+   Sin JS (SEO, no-js), todo el contenido es visible por defecto. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Focus visible accesible */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

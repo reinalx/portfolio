@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Intro from '../components/Intro.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Engineering from '../components/Engineering.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import WaveDivider from '../components/WaveDivider.astro';
+---
+
+<Base>
+  <Header />
+  <main>
+    <Intro />
+    <Experience />
+    <WaveDivider />
+    <Projects />
+    <Engineering />
+    <WaveDivider flip />
+    <Skills />
+    <Contact />
+  </main>
+</Base>

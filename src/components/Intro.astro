@@ -1,0 +1,185 @@
+---
+import { t } from '../i18n';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section id="top" class="intro">
+  <div class="intro-glow" aria-hidden="true"></div>
+
+  <div class="wrap intro-grid">
+    <div id="about" class="intro-copy reveal">
+      <p class="eyebrow" data-i18n="hero.eyebrow">{t['hero.eyebrow']}</p>
+
+      <h1 class="intro-name">
+        <span class="gradient-text" data-i18n="hero.name">{t['hero.name']}</span>
+      </h1>
+      <p class="intro-role" data-i18n="hero.role">{t['hero.role']}</p>
+
+      <p class="intro-p" data-i18n="about.p1">{t['about.p1']}</p>
+      <p class="intro-p" data-i18n="about.p2">{t['about.p2']}</p>
+
+      <div class="intro-meta">
+        <span class="chip">
+          <span class="chip-icon" aria-hidden="true">📍</span>
+          <span data-i18n="about.location">{t['about.location']}</span>
+        </span>
+      </div>
+
+      <div class="intro-cta">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta_projects">
+          {t['hero.cta_projects']}
+        </a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta_contact">
+          {t['hero.cta_contact']}
+        </a>
+      </div>
+    </div>
+
+    <div class="intro-visual reveal">
+      <div class="portrait glass">
+        <img
+          class="portrait-img"
+          src={`${base}/portrait.jpg`}
+          alt="Andrés Reinaldo Cid"
+          width="640"
+          height="800"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    padding-block: clamp(6.5rem, 12vh, 9rem) clamp(3rem, 7vh, 5rem);
+    overflow: hidden;
+  }
+  .intro-glow {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 90%;
+    background: radial-gradient(circle at 60% 40%, rgba(56, 189, 248, 0.14), transparent 62%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .intro-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: clamp(2rem, 6vw, 4.5rem);
+    align-items: center;
+  }
+
+  .intro-hi {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    font-weight: 500;
+    color: var(--granite);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.35rem;
+  }
+  .intro-name {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+  }
+  .intro-role {
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    color: var(--foam);
+    margin-bottom: 1.4rem;
+  }
+  .intro-lead {
+    color: var(--foam);
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    max-width: 56ch;
+    margin-bottom: 1.1rem;
+  }
+  .intro-p {
+    color: var(--granite);
+    max-width: 56ch;
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .intro-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--foam);
+  }
+  .chip-live { border-color: rgba(45, 212, 191, 0.3); }
+  .pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 var(--glow);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 var(--glow); }
+    70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+
+  .intro-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.8rem;
+  }
+
+  /* Retrato */
+  .intro-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .portrait {
+    position: relative;
+    z-index: 1;
+    width: min(300px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+  }
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 34%;
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .intro-grid { grid-template-columns: 1fr; }
+    .intro-visual { order: -1; }
+    .portrait { width: min(230px, 62%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+  }
+</style>

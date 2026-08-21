@@ -1,0 +1,127 @@
+---
+import { t } from '../i18n';
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="Andrés Reinaldo Cid">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span class="brand-text">AR<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="#about" data-i18n="nav.about">{t['nav.about']}</a>
+      <a href="#experience" data-i18n="nav.experience">{t['nav.experience']}</a>
+      <a href="#projects" data-i18n="nav.projects">{t['nav.projects']}</a>
+      <a href="#engineering" data-i18n="nav.engineering">{t['nav.engineering']}</a>
+      <a href="#stack" data-i18n="nav.stack">{t['nav.stack']}</a>
+      <a href="#contact" data-i18n="nav.contact">{t['nav.contact']}</a>
+    </nav>
+
+    <button
+      class="lang-toggle"
+      data-lang-toggle
+      type="button"
+      aria-label="Change language"
+    >
+      <span class="lang-globe" aria-hidden="true">🌐</span>
+      <span data-i18n="nav.lang">{t['nav.lang']}</span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: linear-gradient(180deg, rgba(5, 12, 23, 0.85), rgba(5, 12, 23, 0));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--foam);
+    letter-spacing: -0.02em;
+  }
+  .brand-mark {
+    color: var(--teal);
+    font-size: 1.15rem;
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .brand-dot { color: var(--teal); }
+
+  .nav {
+    display: flex;
+    gap: 1.4rem;
+  }
+  .nav a {
+    position: relative;
+    color: var(--granite);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-family: var(--font-display);
+    transition: color 0.25s var(--ease);
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1.5px;
+    background: var(--grad-accent);
+    transition: width 0.3s var(--ease);
+  }
+  .nav a:hover {
+    color: var(--foam);
+  }
+  .nav a:hover::after {
+    width: 100%;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foam);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .lang-toggle:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .lang-globe { font-size: 0.9rem; }
+
+  @media (max-width: 720px) {
+    .nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-mark { animation: none; }
+  }
+</style>

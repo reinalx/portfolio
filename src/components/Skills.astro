@@ -1,0 +1,243 @@
+---
+import { Icon } from 'astro-icon/components';
+import { t } from '../i18n';
+
+// Cada categoría es una fila de iconos. Se anima (marquee) SOLO si desborda el
+// ancho disponible; si cabe, queda estática. La detección es en cliente.
+// icon: nombre Iconify. logos:* = a color; simple-icons:* = monocromo (se tiñe).
+const rows = [
+  {
+    key: 'stack.cat1',
+    label: t['stack.cat1'],
+    items: [
+      { n: 'Java', i: 'logos:java' },
+      { n: 'Spring', i: 'logos:spring-icon' },
+      { n: 'OpenAPI', i: 'logos:openapi-icon' },
+      { n: 'AsyncAPI', i: 'logos:async-api-icon' },
+      { n: 'JWT', i: 'logos:jwt-icon' },
+      { n: 'Keycloak', i: 'simple-icons:keycloak' },
+    ],
+  },
+  {
+    key: 'stack.cat2',
+    label: t['stack.cat2'],
+    items: [
+      { n: 'Kafka', i: 'simple-icons:apachekafka' },
+      { n: 'RabbitMQ', i: 'logos:rabbitmq-icon' },
+      { n: 'PostgreSQL', i: 'logos:postgresql' },
+      { n: 'Redis', i: 'logos:redis' },
+      { n: 'MongoDB', i: 'logos:mongodb-icon' },
+      { n: 'MinIO', i: 'simple-icons:minio' },
+    ],
+  },
+  {
+    key: 'stack.cat3',
+    label: t['stack.cat3'],
+    items: [
+      { n: 'JUnit 5', i: 'simple-icons:junit5' },
+      { n: 'Docker', i: 'logos:docker-icon' },
+      { n: 'Grafana', i: 'logos:grafana' },
+      { n: 'Git', i: 'logos:git-icon' },
+      { n: 'Maven', i: 'simple-icons:apachemaven' },
+      { n: 'Postman', i: 'logos:postman-icon' },
+    ],
+  },
+  {
+    key: 'stack.cat4',
+    label: t['stack.cat4'],
+    items: [
+      { n: 'React', i: 'logos:react' },
+      { n: 'TailwindCSS', i: 'logos:tailwindcss-icon' },
+      { n: 'Expo', i: 'simple-icons:expo' },
+    ],
+  },
+  {
+    key: 'stack.cat5',
+    label: t['stack.cat5'],
+    items: [
+      { n: 'Claude', i: 'logos:claude-icon' },
+      { n: 'LangChain', i: 'simple-icons:langchain' },
+      { n: 'LangGraph', i: 'simple-icons:langgraph' },
+      { n: 'OpenCode', i: 'simple-icons:opencode' },
+    ],
+  },
+];
+---
+
+<section id="stack" class="skills">
+  <div class="wrap">
+    <div class="skills-head reveal">
+      <p class="eyebrow" data-i18n="stack.eyebrow">{t['stack.eyebrow']}</p>
+      <h2 class="section-title" data-i18n="stack.title">{t['stack.title']}</h2>
+      <p class="section-lead" data-i18n="stack.lead">{t['stack.lead']}</p>
+    </div>
+
+    <div class="stack-marquees reveal">
+      {
+        rows.map((row) => (
+          <div class="mq-row">
+            <span class="mq-label" data-i18n={row.key}>{row.label}</span>
+            <div class="marquee">
+              <div class="marquee-track">
+                {row.items.map((it) => (
+                  <div class="tech-tile" aria-label={it.n}>
+                    <span class="tech-name" aria-hidden="true">{it.n}</span>
+                    <Icon
+                      name={it.i}
+                      class:list={['tech-ico', { mono: it.i.startsWith('simple-icons:') }]}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const SPEED = 75; // px/s
+
+  function setupMarquees() {
+    document.querySelectorAll<HTMLElement>('.marquee').forEach((mq) => {
+      const track = mq.querySelector<HTMLElement>('.marquee-track');
+      if (!track) return;
+      // reset previous state
+      track.querySelectorAll('[data-clone]').forEach((n) => n.remove());
+      mq.classList.remove('is-animated');
+      track.style.removeProperty('--dur');
+
+      const setWidth = track.scrollWidth;
+      if (setWidth > mq.clientWidth + 4) {
+        // clona el set una vez (queda fuera de pantalla) para un loop sin cortes
+        [...track.children].forEach((child) => {
+          const clone = child.cloneNode(true) as HTMLElement;
+          clone.setAttribute('data-clone', '');
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        });
+        track.style.setProperty('--dur', setWidth / SPEED + 's');
+        mq.classList.add('is-animated');
+      }
+    });
+  }
+
+  setupMarquees();
+  window.addEventListener('load', setupMarquees);
+  let resizeT: number;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeT);
+    resizeT = window.setTimeout(setupMarquees, 200);
+  });
+</script>
+
+<style>
+  .skills-head { margin-bottom: 2.6rem; }
+
+  .stack-marquees {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.1rem;
+  }
+  .mq-row {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .mq-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .marquee {
+    min-width: 0;
+    /* clip solo en horizontal: deja salir el tooltip por arriba sin recortarlo */
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-top: 0.6rem;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee.is-animated .marquee-track {
+    animation: mq var(--dur, 30s) linear infinite;
+  }
+  .marquee.is-animated:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes mq {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .tech-tile {
+    position: relative;
+    flex: 0 0 auto;
+    margin-right: 1rem;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .tech-tile:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px -22px var(--glow-soft);
+    z-index: 20;
+  }
+  .tech-name {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.32rem 0.6rem;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--foam);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .tech-tile:hover .tech-name {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .tech-ico {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .tech-ico.mono {
+    color: var(--foam);
+  }
+
+  @media (max-width: 640px) {
+    .mq-row {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 0.6rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee.is-animated .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+    }
+  }
+</style>

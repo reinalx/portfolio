@@ -1,0 +1,240 @@
+---
+import { t } from '../i18n';
+
+// Etapas en orden descendente (cronología inversa): actual arriba → inicio abajo.
+const roles = [
+  { key: 'mid', current: true, bullets: 4 },
+  { key: 'junior', current: false, bullets: 3 },
+  { key: 'intern', current: false, bullets: 3 },
+];
+
+// Nombres de tecnologías: no se traducen.
+const tech = [
+  'Java',
+  'Spring Boot',
+  'Spring Batch',
+  'Kafka',
+  'AsyncAPI',
+  'PostgreSQL',
+  'Redis',
+  'Hexagonal',
+  'DDD',
+  'Outbox / Inbox',
+  'OpenAPI',
+  'Mockito',
+  'Testcontainers',
+  'CI/CD',
+];
+---
+
+<section id="experience" class="experience">
+  <div class="wrap">
+    <div class="exp-head reveal">
+      <p class="eyebrow" data-i18n="exp.eyebrow">{t['exp.eyebrow']}</p>
+      <h2 class="section-title" data-i18n="exp.title">{t['exp.title']}</h2>
+      <p class="section-lead" data-i18n="exp.lead">{t['exp.lead']}</p>
+    </div>
+
+    <ol class="timeline">
+      {
+        roles.map((role) => (
+          <li class:list={['tl-item', 'reveal', { 'tl-current': role.current }]}>
+            <span class="tl-node" aria-hidden="true">
+              <span class="tl-dot" />
+            </span>
+            <div class="tl-card glass">
+              <div class="tl-top">
+                <h3 class="tl-role" data-i18n={`exp.${role.key}.role`}>
+                  {t[`exp.${role.key}.role`]}
+                </h3>
+                <span class="tl-company" data-i18n="exp.company">{t['exp.company']}</span>
+              </div>
+              <span class="tl-period" data-i18n={`exp.${role.key}.period`}>
+                {t[`exp.${role.key}.period`]}
+              </span>
+              <p class="tl-desc" data-i18n={`exp.${role.key}.desc`}>
+                {t[`exp.${role.key}.desc`]}
+              </p>
+              <ul class="tl-bullets">
+                {Array.from({ length: role.bullets }, (_, b) => (
+                  <li data-i18n={`exp.${role.key}.b${b + 1}`}>
+                    {t[`exp.${role.key}.b${b + 1}`]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="exp-detail glass reveal">
+      <div class="exp-block">
+        <span class="exp-block-label" data-i18n="exp.tech_label">{t['exp.tech_label']}</span>
+        <ul class="exp-tech">
+          {tech.map((item) => <li class="exp-tech-chip">{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-head { margin-bottom: 2.6rem; }
+
+  .timeline {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    position: relative;
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  /* Eje vertical que une los nodos */
+  .tl-node {
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    display: grid;
+    place-items: center;
+    width: 18px;
+  }
+  .tl-item:not(:last-child) .tl-node::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: -1.5rem;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--border-strong), var(--border));
+  }
+  .tl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--border-strong);
+  }
+  .tl-current .tl-dot {
+    background: var(--teal);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0 var(--glow);
+    animation: tl-pulse 2s infinite;
+  }
+  @keyframes tl-pulse {
+    0% { box-shadow: 0 0 0 0 var(--glow); }
+    70% { box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+
+  .tl-card {
+    padding: 1.3rem 1.4rem;
+    transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .tl-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 50px -24px var(--glow-soft);
+  }
+  .tl-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+  }
+  .tl-role {
+    font-size: 1.05rem;
+    color: var(--foam);
+  }
+  .tl-company {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--teal);
+  }
+  .tl-period {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--granite-dim);
+  }
+  .tl-desc {
+    margin-top: 0.7rem;
+    color: var(--foam);
+    font-size: 0.95rem;
+    max-width: 62ch;
+  }
+  .tl-bullets {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .tl-bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+    color: var(--granite);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 64ch;
+  }
+  .tl-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .exp-detail {
+    padding: clamp(1.5rem, 4vw, 2.2rem);
+  }
+  .exp-block-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  .exp-block-text {
+    color: var(--granite);
+    font-size: 0.95rem;
+    max-width: 52ch;
+  }
+  .exp-tech {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .exp-tech-chip {
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--granite);
+    font-family: var(--font-display);
+  }
+
+  @media (max-width: 720px) {
+    .exp-detail { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-current .tl-dot { animation: none; }
+  }
+</style>

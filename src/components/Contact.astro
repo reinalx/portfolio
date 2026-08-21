@@ -1,0 +1,117 @@
+---
+import { t } from '../i18n';
+
+// Reemplaza con tus datos reales.
+const email = 'a.reicid345@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/andres-reinaldo-cid-5b16612b9';
+const github = 'https://github.com/reinalx';
+const cv = ''; // ruta a /public/CV.pdf cuando lo subas
+---
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card glass reveal">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-i18n="contact.eyebrow">{t['contact.eyebrow']}</p>
+      <h2 class="section-title" data-i18n="contact.title">{t['contact.title']}</h2>
+      <p class="section-lead contact-lead" data-i18n="contact.lead">{t['contact.lead']}</p>
+
+      <div class="contact-actions">
+        <a href={`mailto:${email}`} class="btn btn-primary">
+          <span aria-hidden="true">✉</span>
+          <span data-i18n="contact.email_cta">{t['contact.email_cta']}</span>
+        </a>
+        {
+          cv && (
+            <a href={cv} class="btn btn-ghost" download>
+              <span data-i18n="contact.cv">{t['contact.cv']}</span>
+            </a>
+          )
+        }
+      </div>
+
+      <div class="socials">
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          LinkedIn
+        </a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          GitHub
+        </a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href={`mailto:${email}`} aria-label="Email">{email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span data-i18n="footer.made">{t['footer.made']}</span>
+    <span>© {new Date().getFullYear()} Andrés Reinaldo Cid</span>
+  </div>
+</footer>
+
+<style>
+  .contact-card {
+    position: relative;
+    padding: clamp(2.2rem, 6vw, 4rem);
+    text-align: center;
+    overflow: hidden;
+  }
+  .contact-glow {
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 60%);
+    pointer-events: none;
+  }
+  .contact-lead {
+    margin-inline: auto;
+    margin-bottom: 2rem;
+  }
+  .contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+  }
+  .socials a {
+    color: var(--granite);
+    text-decoration: none;
+    transition: color 0.25s var(--ease);
+  }
+  .socials a:hover { color: var(--teal); }
+  .dot { color: var(--granite-dim); }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 2rem;
+    margin-top: 2rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--granite-dim);
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,469 @@
+---
+import { t } from '../i18n';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Roldaia — proyecto de equipo destacado.
+const roldaiaTags = [
+  'Java 21',
+  'Spring Boot',
+  'Spring Cloud',
+  'PostgreSQL 16',
+  'Keycloak',
+  'RabbitMQ',
+  'MinIO',
+  'Eureka',
+  'Hexagonal',
+  'DDD',
+  'CQRS',
+  'OpenAPI/AsyncAPI',
+  'Docker',
+];
+const roldaiaRepo = ''; // vacío = "Repo próximamente"
+
+// code-rag-mcp — open source (repo público real).
+const ragTags = ['Java 21', 'MCP', 'JSON-RPC', 'JavaParser', 'Maven'];
+const ragRepo = 'https://github.com/roldaiateam/code-rag-mcp';
+
+// SnowZone — TFG (app de viajes de esquí).
+const snowTags = ['Java', 'Spring Boot', 'React Native', 'Stripe'];
+const snowRepo = 'https://github.com/reinalx/snowZoneTFG';
+---
+
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="projects-head reveal">
+      <p class="eyebrow" data-i18n="projects.eyebrow">{t['projects.eyebrow']}</p>
+      <h2 class="section-title" data-i18n="projects.title">{t['projects.title']}</h2>
+      <p class="section-lead" data-i18n="projects.lead">{t['projects.lead']}</p>
+    </div>
+
+    <div class="projects-list">
+      <!-- Roldaia: proyecto destacado -->
+      <article class="project glass reveal">
+        <div class="project-media media-diagram">
+          <svg class="arch" viewBox="0 0 330 356" role="img" aria-label="Arquitectura de Roldaia">
+            <defs>
+              <marker id="arch-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M1 1 L7 4 L1 7 Z" class="arch-arrow" />
+              </marker>
+            </defs>
+
+            <!-- Client -->
+            <rect class="arch-box" x="100" y="12" width="60" height="26" rx="13" />
+            <text class="arch-label" x="130" y="29" text-anchor="middle">Client</text>
+            <line class="arch-line" x1="130" y1="38" x2="130" y2="54" marker-end="url(#arch-arrow)" />
+
+            <!-- API Gateway -->
+            <rect class="arch-box arch-box-accent" x="44" y="56" width="172" height="40" rx="8" />
+            <text class="arch-label" x="130" y="74" text-anchor="middle">API Gateway</text>
+            <text class="arch-sub" x="130" y="88" text-anchor="middle">Eureka · discovery</text>
+
+            <!-- Keycloak (auth) -->
+            <line class="arch-line" x1="216" y1="76" x2="242" y2="76" marker-end="url(#arch-arrow)" />
+            <rect class="arch-box arch-box-accent" x="244" y="57" width="82" height="38" rx="8" />
+            <text class="arch-label arch-label-sm" x="285" y="74" text-anchor="middle">Keycloak</text>
+            <text class="arch-sub" x="285" y="86" text-anchor="middle">auth</text>
+
+            <!-- Gateway → services bus -->
+            <path class="arch-line" d="M130 96 L130 108 M78 108 L184 108" />
+            <line class="arch-line" x1="78" y1="108" x2="78" y2="122" marker-end="url(#arch-arrow)" />
+            <line class="arch-line" x1="184" y1="108" x2="184" y2="122" marker-end="url(#arch-arrow)" />
+            <!-- ramificación a futuros micros -->
+            <path class="arch-line arch-dash" d="M184 108 L284 108 L284 122" marker-end="url(#arch-arrow)" />
+
+            <!-- Services -->
+            <rect class="arch-box" x="30" y="122" width="96" height="36" rx="8" />
+            <text class="arch-label arch-label-sm" x="78" y="144" text-anchor="middle">mic-clients</text>
+            <rect class="arch-box" x="134" y="122" width="100" height="36" rx="8" />
+            <text class="arch-label arch-label-sm" x="184" y="144" text-anchor="middle">mic-inventory</text>
+            <rect class="arch-box arch-box-dash" x="244" y="122" width="82" height="36" rx="8" />
+            <text class="arch-sub" x="285" y="139" text-anchor="middle">+ más</text>
+            <text class="arch-sub" x="285" y="151" text-anchor="middle">micros</text>
+
+            <!-- Services → DB bus -->
+            <path class="arch-line" d="M78 158 L78 172 M184 158 L184 172 M78 172 L184 172" />
+            <line class="arch-line" x1="130" y1="172" x2="130" y2="186" marker-end="url(#arch-arrow)" />
+
+            <!-- PostgreSQL multi-tenant -->
+            <rect class="arch-db" x="35" y="190" width="190" height="150" rx="10" />
+            <text class="arch-label" x="130" y="210" text-anchor="middle">PostgreSQL</text>
+            <text class="arch-sub" x="130" y="224" text-anchor="middle">schema / tenant</text>
+            <rect class="arch-chip" x="51" y="236" width="158" height="24" rx="6" />
+            <text class="arch-chip-label" x="130" y="252" text-anchor="middle">tenant_template</text>
+            <rect class="arch-chip" x="51" y="266" width="158" height="24" rx="6" />
+            <text class="arch-chip-label" x="130" y="282" text-anchor="middle">tenant_acme</text>
+            <rect class="arch-chip" x="51" y="296" width="158" height="24" rx="6" />
+            <text class="arch-chip-label" x="130" y="312" text-anchor="middle">tenant_xyz</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="badge-row">
+            <span class="badge badge-personal" data-i18n="proj.roldaia.badge">{t['proj.roldaia.badge']}</span>
+            <span class="status-dev">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="proj.roldaia.status">{t['proj.roldaia.status']}</span>
+            </span>
+          </span>
+          <h3 class="project-title" data-i18n="proj.roldaia.title">{t['proj.roldaia.title']}</h3>
+          <p class="project-desc" data-i18n="proj.roldaia.desc">{t['proj.roldaia.desc']}</p>
+
+          <ul class="results">
+            <li>
+              <span class="result-mark" aria-hidden="true">✦</span>
+              <span data-i18n="proj.roldaia.result1">{t['proj.roldaia.result1']}</span>
+            </li>
+            <li>
+              <span class="result-mark" aria-hidden="true">✦</span>
+              <span data-i18n="proj.roldaia.result2">{t['proj.roldaia.result2']}</span>
+            </li>
+            <li>
+              <span class="result-mark" aria-hidden="true">✦</span>
+              <span data-i18n="proj.roldaia.result3">{t['proj.roldaia.result3']}</span>
+            </li>
+          </ul>
+
+          <ul class="tags">
+            {roldaiaTags.map((tag) => <li>{tag}</li>)}
+          </ul>
+
+          <div class="project-actions">
+            {
+              roldaiaRepo ? (
+                <a href={roldaiaRepo} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">↗</span>
+                  <span data-i18n="proj.roldaia.repo">{t['proj.roldaia.repo']}</span>
+                </a>
+              ) : (
+                <span class="btn btn-ghost soon" aria-disabled="true">
+                  <span aria-hidden="true">🔒</span>
+                  <span data-i18n="proj.roldaia.repo_soon">{t['proj.roldaia.repo_soon']}</span>
+                </span>
+              )
+            }
+          </div>
+        </div>
+      </article>
+
+      <!-- Otros proyectos -->
+      <h3 class="projects-subtitle reveal" data-i18n="proj.other.title">{t['proj.other.title']}</h3>
+
+      <!-- code-rag-mcp: open source -->
+      <article class="project project-reverse glass reveal">
+        <div class="project-media media-alt">
+          <div class="project-glyph" aria-hidden="true">{'</>'}</div>
+        </div>
+        <div class="project-body">
+          <span class="badge badge-os" data-i18n="proj.rag.badge">{t['proj.rag.badge']}</span>
+          <h3 class="project-title" data-i18n="proj.rag.title">{t['proj.rag.title']}</h3>
+          <p class="project-desc" data-i18n="proj.rag.desc">{t['proj.rag.desc']}</p>
+          <ul class="tags">
+            {ragTags.map((tag) => <li>{tag}</li>)}
+          </ul>
+          <div class="project-actions">
+            <a href={ragRepo} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">↗</span>
+              <span data-i18n="proj.rag.repo">{t['proj.rag.repo']}</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SnowZone: TFG -->
+      <article class="project glass reveal">
+        <div class="project-media media-shot">
+          <img
+            class="project-img"
+            src={`${base}/snowzone.png`}
+            alt="SnowZone — app para planificar viajes de esquí"
+            loading="lazy"
+            width="1175"
+            height="783"
+          />
+        </div>
+        <div class="project-body">
+          <span class="badge badge-tfg" data-i18n="proj.snow.badge">{t['proj.snow.badge']}</span>
+          <h3 class="project-title" data-i18n="proj.snow.title">{t['proj.snow.title']}</h3>
+          <p class="project-desc" data-i18n="proj.snow.desc">{t['proj.snow.desc']}</p>
+
+          <ul class="results">
+            <li>
+              <span class="result-mark" aria-hidden="true">✦</span>
+              <span data-i18n="proj.snow.result1">{t['proj.snow.result1']}</span>
+            </li>
+          </ul>
+
+          <ul class="tags">
+            {snowTags.map((tag) => <li>{tag}</li>)}
+          </ul>
+
+          <div class="project-actions">
+            {
+              snowRepo ? (
+                <a href={snowRepo} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">↗</span>
+                  <span data-i18n="proj.snow.repo">{t['proj.snow.repo']}</span>
+                </a>
+              ) : (
+                <span class="btn btn-ghost soon" aria-disabled="true">
+                  <span aria-hidden="true">🔒</span>
+                  <span data-i18n="proj.snow.repo_soon">{t['proj.snow.repo_soon']}</span>
+                </span>
+              )
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-head { margin-bottom: 2.8rem; }
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    overflow: hidden;
+    transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 30px 70px -34px var(--glow-soft);
+  }
+  .project-reverse .project-media { order: 2; }
+
+  .project-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.22), transparent 60%),
+      radial-gradient(circle at 75% 70%, rgba(45, 212, 191, 0.18), transparent 55%),
+      var(--deep-2);
+    border-right: 1px solid var(--border);
+  }
+  .project-reverse .media-alt {
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+  .project-glyph {
+    font-size: 3rem;
+    font-family: var(--font-display);
+    color: var(--foam);
+    filter: drop-shadow(0 0 20px var(--glow));
+    opacity: 0.9;
+  }
+
+  /* Captura de pantalla (SnowZone) */
+  .media-shot {
+    padding: 0;
+    overflow: hidden;
+  }
+  .project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Diagrama de arquitectura (Roldaia) */
+  .media-diagram {
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+  }
+  .arch {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    aspect-ratio: 330 / 356;
+    align-self: center;
+  }
+  .arch-box {
+    fill: var(--surface-2);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+  }
+  .arch-box-accent {
+    stroke: rgba(45, 212, 191, 0.5);
+  }
+  .arch-box-dash {
+    fill: transparent;
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+  .arch-dash {
+    stroke-dasharray: 4 3;
+    opacity: 0.7;
+  }
+  .arch-db {
+    fill: rgba(56, 189, 248, 0.06);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+  }
+  .arch-chip {
+    fill: rgba(45, 212, 191, 0.08);
+    stroke: rgba(45, 212, 191, 0.3);
+    stroke-width: 1;
+  }
+  .arch-label {
+    fill: var(--foam);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .arch-label-sm { font-size: 11px; }
+  .arch-sub {
+    fill: var(--granite);
+    font-family: var(--font-display);
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+  .arch-chip-label {
+    fill: var(--granite);
+    font-family: var(--font-display);
+    font-size: 10px;
+  }
+  .arch-line {
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    fill: none;
+  }
+  .arch-arrow { fill: var(--teal); }
+
+  .project-body {
+    padding: clamp(1.6rem, 4vw, 2.4rem);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .badge-personal {
+    color: var(--aqua);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .badge-os {
+    color: var(--teal);
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+  }
+  .badge-tfg {
+    color: var(--granite);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+  }
+  .badge-row .badge { margin-bottom: 0; }
+  .status-dev {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--granite);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 var(--glow);
+    animation: statuspulse 2s infinite;
+  }
+  @keyframes statuspulse {
+    0% { box-shadow: 0 0 0 0 var(--glow); }
+    70% { box-shadow: 0 0 0 7px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot { animation: none; }
+  }
+  .projects-subtitle {
+    margin: 2.4rem 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--granite-dim);
+  }
+  .project-title {
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    margin-bottom: 0.7rem;
+  }
+  .project-desc {
+    color: var(--granite);
+    margin-bottom: 1.2rem;
+    max-width: 54ch;
+  }
+
+  .results {
+    list-style: none;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .results li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--foam);
+    font-size: 0.95rem;
+  }
+  .result-mark { color: var(--teal); }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+  .tags li {
+    padding: 0.32rem 0.7rem;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-family: var(--font-display);
+    color: var(--granite);
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .soon { font-family: var(--font-display); }
+
+  @media (max-width: 780px) {
+    .project,
+    .project-reverse { grid-template-columns: 1fr; }
+    .project-reverse .project-media { order: 0; }
+    .project-media { border-right: none; border-bottom: 1px solid var(--border); }
+    .project-reverse .media-alt { border-left: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
