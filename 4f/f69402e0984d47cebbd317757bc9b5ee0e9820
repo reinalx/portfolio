@@ -1,0 +1,19 @@
+concept/index.html
+  s_3b9d0943077a48::t_9126b8924e9f56 335,1167-1170,1587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4ff69402e0984d47cebbd317757bc9b5ee0e9820",
+  "prompts": {},
+  "sessions": {
+    "s_3b9d0943077a48": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cdeb6ae-a9fb-4912-9d85-583de7457610",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
