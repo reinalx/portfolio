@@ -20,14 +20,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Add the concept page to the site
+      - name: Prepare the site from concept/
         run: |
-          mkdir -p public/concept
-          rsync -a --exclude 'index.v*.html' concept/ public/concept/
-      - name: Build with Astro
-        uses: withastro/action@v3
+          mkdir _site
+          rsync -a --exclude 'index.v*.html' --exclude '.taste-skill' --exclude '.DS_Store' concept/ _site/
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
         with:
-          node-version: 20
+          path: _site
 
   deploy:
     needs: build
