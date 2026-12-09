@@ -1,0 +1,145 @@
+concept/index.html
+  s_60d672cce8ff32::t_e8479d1ba8c921 1-2869
+concept/assets/backgrounds/backgrounds.css
+  s_c9228194bb556c::t_8caff8a9629519 1-516
+concept/assets/backgrounds/backgrounds.js
+  s_c9228194bb556c::t_35eef1bbf93739 1-123
+concept/assets/diagrams/diagram.css
+  s_c9228194bb556c::t_17afc1a98a5aa9 1-377
+concept/assets/diagrams/diagram.js
+  s_c9228194bb556c::t_8340d94c181be5 1-1688
+concept/assets/diagrams/mount.js
+  s_c9228194bb556c::t_ea08b92fc52433 1-12
+concept/assets/diagrams/presets.json
+  s_c9228194bb556c::t_8de6a138c81393 1-1270
+concept/assets/icons/claude-icon.svg
+  s_c9228194bb556c::t_cc3884836ffd86 1-3
+concept/assets/icons/docker-icon.svg
+  s_c9228194bb556c::t_a77fd766d98407 1-3
+concept/assets/icons/git-icon.svg
+  s_c9228194bb556c::t_3f4f7c82fe80a8 1-3
+concept/assets/icons/github-actions.svg
+  s_c9228194bb556c::t_77631e1d6853b5 1-6
+concept/assets/icons/github-icon.svg
+  s_c9228194bb556c::t_348e82738776e2 1-3
+concept/assets/icons/grafana.svg
+  s_c9228194bb556c::t_4a1480165a0808 1-9
+concept/assets/icons/hibernate.svg
+  s_c9228194bb556c::t_e2ef20726ac207 1-6
+concept/assets/icons/ibm.svg
+  s_c9228194bb556c::t_1e41f0d006a134 1-3
+concept/assets/icons/icon.css
+  s_c9228194bb556c::t_72726fd474a0f6 1-186
+concept/assets/icons/icons-credits.json
+  s_c9228194bb556c::t_c2f0b64a906d50 1-338
+concept/assets/icons/java.svg
+  s_c9228194bb556c::t_157ee44316225c 1-10
+concept/assets/icons/junit5.svg
+  s_c9228194bb556c::t_010f0716933987 1
+concept/assets/icons/jwt-icon.svg
+  s_c9228194bb556c::t_560cfc71b51c28 1-12
+concept/assets/icons/kafka-icon.svg
+  s_c9228194bb556c::t_3fb6b5efaca860 1-3
+concept/assets/icons/keycloak.svg
+  s_c9228194bb556c::t_3e859cfc9d7146 1
+concept/assets/icons/kubernetes.svg
+  s_c9228194bb556c::t_f96d2d751d2adc 1-5
+concept/assets/icons/langchain-icon.svg
+  s_c9228194bb556c::t_7bc076d824139e 1-3
+concept/assets/icons/langchain.svg
+  s_c9228194bb556c::t_982d16aecb7f45 1
+concept/assets/icons/modelcontextprotocol.svg
+  s_c9228194bb556c::t_34b113bc5da87c 1
+concept/assets/icons/mongodb-icon.svg
+  s_c9228194bb556c::t_a1ad229a8319cd 1-3
+concept/assets/icons/openapi-icon.svg
+  s_c9228194bb556c::t_ec68076ec70d5a 1-14
+concept/assets/icons/postgresql.svg
+  s_c9228194bb556c::t_7440c662d84dc9 1-7
+concept/assets/icons/python.svg
+  s_c9228194bb556c::t_ad9cc1d5fcc181 1-14
+concept/assets/icons/rabbitmq-icon.svg
+  s_c9228194bb556c::t_c8f701f9432c29 1-3
+concept/assets/icons/react.svg
+  s_c9228194bb556c::t_ca9cb8c77fdadd 1-3
+concept/assets/icons/redis.svg
+  s_c9228194bb556c::t_00db4aa343e9c5 1-13
+concept/assets/icons/snowflake-icon.svg
+  s_c9228194bb556c::t_a744f4f3406783 1-3
+concept/assets/icons/spring-icon.svg
+  s_c9228194bb556c::t_409c1d43da1b3e 1-4
+concept/assets/icons/stripe.svg
+  s_c9228194bb556c::t_73813d2c6f3942 1-3
+concept/assets/icons/tailwindcss-icon.svg
+  s_c9228194bb556c::t_1eb86f4841c270 1-9
+concept/assets/layout/heroes.json
+  s_c9228194bb556c::t_b1c90609ec1495 1-907
+concept/assets/layout/layout.css
+  s_c9228194bb556c::t_cd7d3831fb5b39 1-554
+concept/assets/layout/layout.js
+  s_c9228194bb556c::t_5598d7358683c3 1-281
+concept/assets/moments/index.json
+  s_c9228194bb556c::t_2efbdac28ecf3a 1-853
+concept/assets/moments/iris-opens/demo.html
+  s_c9228194bb556c::t_c86c55287e34b4 1-64
+concept/assets/moments/iris-opens/meta.json
+  s_c9228194bb556c::t_42e03f2c830dca 1-44
+concept/assets/moments/iris-opens/moment.css
+  s_c9228194bb556c::t_21834791613de4 1-19
+concept/assets/moments/iris-opens/moment.js
+  s_c9228194bb556c::t_9f90307dc0cb1f 1-76
+concept/assets/moments/lib.js
+  s_c9228194bb556c::t_60c714808f7d6a 1-189
+concept/assets/moments/liquid-type/demo.html
+  s_c9228194bb556c::t_f5ec5070e651c9 1-42
+concept/assets/moments/liquid-type/meta.json
+  s_c9228194bb556c::t_2a7566d86f789c 1-22
+concept/assets/moments/liquid-type/moment.css
+  s_c9228194bb556c::t_fa7f85f3de349f 1-5
+concept/assets/moments/liquid-type/moment.js
+  s_c9228194bb556c::t_23c01e491b8f60 1-69
+concept/assets/moments/moments.js
+  s_c9228194bb556c::t_41ba4d8138f58d 1-109
+concept/assets/motion/motion.css
+  s_c9228194bb556c::t_694b89cb47f0d7 1-321
+concept/assets/motion/motion.js
+  s_c9228194bb556c::t_d7da1049468a4c 1-406
+concept/assets/system.css
+  s_c9228194bb556c::t_2ba0ee5840d712 1-1328
+concept/assets/system.js
+  s_c9228194bb556c::t_d3f3d05b995f2a 1-604
+concept/assets/ui/base.css
+  s_c9228194bb556c::t_b55e91463547e6 1-267
+concept/assets/ui/cards.css
+  s_c9228194bb556c::t_3cfa6533ff2b99 1-304
+concept/assets/ui/index.json
+  s_c9228194bb556c::t_4b6f401761db96 1-407
+concept/assets/ui/ui.js
+  s_c9228194bb556c::t_011de5b9ebce5b 1-733
+concept/favicon.svg
+  s_c9228194bb556c::t_cb5f6894c6f235 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d26c9c564460260a926277dd13f1a79b6ff6ac99",
+  "prompts": {},
+  "sessions": {
+    "s_60d672cce8ff32": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da5ba19e2ffeHgBhROSmwJd23l",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <reinalx@users.noreply.github.com>"
+    },
+    "s_c9228194bb556c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59bf20e7-91c9-4a78-abfa-c5297142cbba",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <reinalx@users.noreply.github.com>"
+    }
+  }
+}
