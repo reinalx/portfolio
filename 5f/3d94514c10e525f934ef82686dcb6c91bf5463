@@ -1,0 +1,31 @@
+src/i18n/en.json
+  s_60d672cce8ff32::t_9c51f2f5075973 17,65-68,76,81,105-108
+src/i18n/es.json
+  s_60d672cce8ff32::t_99c1d940d954dd 17,25,65-68,76,81,105-108
+src/components/Engineering.astro
+  s_46407728b59d31::t_b752b79154faf8 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f3d94514c10e525f934ef82686dcb6c91bf5463",
+  "prompts": {},
+  "sessions": {
+    "s_46407728b59d31": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ffae115-b2fd-4f66-bb0c-d0611bd8200b",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <reinalx@users.noreply.github.com>"
+    },
+    "s_60d672cce8ff32": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da5ba19e2ffeHgBhROSmwJd23l",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <reinalx@users.noreply.github.com>"
+    }
+  }
+}
