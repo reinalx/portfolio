@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Add the concept page to the site
+        run: |
+          mkdir -p public/concept
+          rsync -a --exclude 'index.v*.html' concept/ public/concept/
       - name: Build with Astro
         uses: withastro/action@v3
         with:
