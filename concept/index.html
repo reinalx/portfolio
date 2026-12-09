@@ -552,11 +552,12 @@ main > .hero.hero--split > .wrap { height: auto; display: block; }
 footer.closing.g2 > .wrap > .contact { align-self: center; }
 footer.closing.g2 > .wrap > .closing__end { align-self: stretch; display: flex; flex-direction: column; }
 .closing .close__word { position: relative; margin: auto 0; font-size: clamp(52px, 11.2vw, 164px); line-height: 1.02; white-space: nowrap; }
-.close__word .cw { display: inline-block; overflow: clip; padding-top: .12em; margin-top: -.12em; vertical-align: bottom; }
+.close__word .cw { display: inline; }
+.close__word .cwd { display: inline-block; overflow: clip; padding-top: .12em; margin-top: -.12em; vertical-align: bottom; }   /* one clip per word, so a narrow screen breaks between the words and never inside one */
 .close__word .cl { display: inline-block; }
 .cw-dot { display: inline-block; color: var(--blue-dark); transform-origin: 50% 100%; }
 @media (max-width: 1023px) { .contact__side, .contact__ch { grid-column: 1 / -1; } }
-@media (max-width: 639px) { .closing .close__word { font-size: 17vw; white-space: normal; } #contacto ul.contact__ch > li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s-3); min-height: 0; padding-block: 16px; font-size: 20px; } #contacto .contact__k { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .closing .close__word { font-size: 17vw; white-space: normal; margin: var(--s-6) 0 var(--s-5); } #contacto ul.contact__ch > li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s-3); min-height: 0; padding-block: 16px; font-size: 20px; } #contacto .contact__k { grid-column: 1 / -1; } }
 
 
 /* ---- projects: the whole screen is the plan ---- */
@@ -2441,8 +2442,14 @@ document.querySelectorAll('.trip').forEach(flow => {
   const word = document.querySelector('.close__word');
   if (!word) return;
   const text = word.querySelector('.cw'), dot = word.querySelector('.cw-dot');
-  const chars = [...text.textContent].map(ch => { const c = document.createElement('span'); c.className = 'cl'; c.textContent = ch === ' ' ? ' ' : ch; return c; });
-  text.replaceChildren(...chars);
+  const chars = [];
+  const words = text.textContent.split(' ').map(w => {
+    const span = document.createElement('span'); span.className = 'cwd';
+    [...w].forEach(ch => { const c = document.createElement('span'); c.className = 'cl'; c.textContent = ch; chars.push(c); span.append(c); });
+    return span;
+  });
+  text.replaceChildren(...words.flatMap((w, i) => i ? [document.createTextNode(' '), w] : [w]));
+  word.insertBefore(document.createTextNode('\u2060'), dot);   // glue the full stop to the last word
   const n = chars.length, OUT = 'cubic-bezier(.23, 1, .32, 1)', SPAN = 560, LIT = 760;
   const sweep = (delay = 0) => {
     const blue = getComputedStyle(dot).color, ink = getComputedStyle(word).color;
